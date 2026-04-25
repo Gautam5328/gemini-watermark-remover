@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gemini Watermark Remover — Free Batch Tool | Remove AI Watermarks Instantly</title>
+    <meta name="description"
+        content="Remove the Gemini AI star watermark from your images instantly. Batch process up to 10 images at once. 100% private, client-side processing. No uploads, no servers.">
+
+    <meta property="og:title" content="Gemini Watermark Remover — Free Batch Tool">
+    <meta property="og:description"
+        content="Remove Google Gemini watermarks instantly. Free, private, batch processing. No uploads, no servers.">
+    <meta property="og:type" content="website">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gemini Watermark Remover — Free Batch Tool">
+    <meta name="twitter:description"
+        content="Remove the Gemini AI star watermark from images using precise math. 100% client-side.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./styles.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Gemini Watermark Remover",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "Web Browser",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "description": "Remove Gemini AI watermarks from images using reverse alpha blending. 100% client-side, private, batch processing."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How to turn off Gemini watermark?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You cannot disable the watermark in Google Gemini settings. Use this free tool to reverse the alpha compositing and recover the original pixels."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you remove the Google Gemini watermark for free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. This tool is 100% free, processes images entirely in your browser, and supports batch processing of multiple images at once."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does this tool upload my images?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All processing happens locally in your browser. You can disconnect your internet after loading the page and it still works."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <noscript>
+        <style>
+            .main-wrapper {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 80vh;
+            }
+        </style>
+    </noscript>
+</head>
+
+<body>
+
+    <!-- Animated background -->
+    <div class="bg-mesh" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
+
+    <noscript>
+        <main class="main-wrapper">
+            <div class="tool-card" style="text-align:center; padding:60px 40px;">
+                <h1 style="font-size:1.5rem; margin-bottom:16px;">JavaScript Required</h1>
+                <p style="color:var(--text-secondary);">This tool requires JavaScript to process images in your browser.
+                    Please enable JavaScript and reload.</p>
+            </div>
+        </main>
+    </noscript>
+
+    <main class="main-wrapper">
+
+        <header class="hero-section">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                100% Private · Client-Side Processing
+            </div>
+            <h1 class="hero-title">Gemini Watermark Remover</h1>
+            <p class="hero-subtitle">
+                Remove AI watermarks with <span class="highlight">pixel-perfect precision</span>. <br>
+                No AI guessing. No uploads. Just <strong>reverse math</strong>.
+            </p>
+        </header>
+
+        <div class="tool-card">
+            <div id="tool-container">
+                <!-- Upload area -->
+                <div class="upload-placeholder" id="uploadArea" role="button" tabindex="0"
+                    aria-label="Upload images to remove watermark">
+                    <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" multiple hidden>
+                    <span class="icon">✨</span>
+                    <div class="uploadInner">
+                        <h3>Drop Gemini Images Here</h3>
+                        <p>Batch process multiple files — PNG, WebP, JPG</p>
+                        <div id="fileName" class="uploadMeta">No file selected</div>
+                    </div>
+                    <button type="button" class="upload-btn" aria-label="Click to upload images">Upload Images</button>
+                    <div class="paste-hint">
+                        <span>or paste from clipboard</span>
+                        <kbd>⌘V</kbd> / <kbd>Ctrl+V</kbd>
+                    </div>
+                </div>
+
+                <div id="status" class="status" aria-live="polite"></div>
+
+                <!-- Batch controls bar -->
+                <div id="batchBar" class="batchBar hidden">
+                    <div class="batchLeft">
+                        <div id="progressText" class="progressText">Processing 0 of 0…</div>
+                        <label class="field">
+                            <span class="fieldLabel">Quality</span>
+                            <select id="qualitySelect" class="select" aria-label="Output quality">
+                                <option value="1" selected>Original (100%)</option>
+                                <option value="0.85">Medium (85%)</option>
+                                <option value="0.70">Compressed (70%)</option>
+                            </select>
+                        </label>
+                        <fieldset class="formatGroup" role="group" aria-label="Output format">
+                            <span class="fieldLabel">Format</span>
+                            <div class="formatRadios">
+                                <label class="formatLabel">
+                                    <input type="radio" name="formatSelect" value="png" checked>
+                                    <span>PNG</span>
+                                </label>
+                                <label class="formatLabel">
+                                    <input type="radio" name="formatSelect" value="jpeg">
+                                    <span>JPEG</span>
+                                </label>
+                                <label class="formatLabel">
+                                    <input type="radio" name="formatSelect" value="webp">
+                                    <span>WebP</span>
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="batchActions">
+                        <button id="downloadAllBtn" class="btn primary" type="button" disabled
+                            aria-label="Download all processed images as ZIP">
+                            ⬇ Download All as ZIP
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Before/After comparison (shown after first image processed) -->
+                <div id="compareSection" class="compare-container hidden">
+                    <div class="compare-header">
+                        <h3>🔍 Before / After Comparison</h3>
+                        <button class="compare-close" id="compareClose" type="button"
+                            aria-label="Close comparison">&times;</button>
+                    </div>
+                    <div class="compare-slider-wrap" id="compareWrap">
+                        <!-- Before image (full width, underneath) -->
+                        <img id="compareBefore" src="" alt="Before — with watermark">
+                        <!-- After image (clipped layer on top) -->
+                        <div class="compare-img-after" id="compareAfterWrap">
+                            <img id="compareAfter" src="" alt="After — watermark removed">
+                        </div>
+                        <!-- Draggable handle -->
+                        <div class="compare-handle" id="compareHandle"></div>
+                    </div>
+                    <div class="compare-labels">
+                        <span>⬅ Before (Watermarked)</span>
+                        <span>After (Clean) ➡</span>
+                    </div>
+                </div>
+
+                <!-- Thumbnail result grid -->
+                <div id="thumbGrid" class="thumbGrid hidden" aria-live="polite"></div>
+
+                <div class="footerActions">
+                    <button id="resetBtn" class="btn" type="button" disabled aria-label="Reset and upload new images">
+                        ↻ Reset / Upload New
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <article class="content-section">
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h3>⚡ Pixel-Perfect Removal</h3>
+                    <p>Uses <strong>Reverse Alpha Compositing</strong> — the exact inverse of how Gemini applies its
+                        watermark. Precision: ±1 per channel.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>🔒 Zero-Upload Privacy</h3>
+                    <p>Everything runs in your browser. Disconnect your WiFi after loading — it still works.
+                        <strong>That's the proof.</strong></p>
+                </div>
+                <div class="feature-box">
+                    <h3>📦 Batch Processing</h3>
+                    <p>Process multiple images at once. Choose output format (PNG/JPEG/WebP) and quality level. Download
+                        individually or as ZIP.</p>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <section class="text-block">
+                <h2>How It Works</h2>
+                <p>Gemini applies its star watermark using alpha compositing:
+                    <code>watermarked = α × logo + (1 − α) × original</code>. Since the logo and alpha map are
+                    consistent, we solve for <code>original</code> exactly — no AI inpainting, no blurry patches.</p>
+                <ol>
+                    <li><strong>Upload:</strong> Drop your Gemini-generated images into the tool.</li>
+                    <li><strong>Detect:</strong> The watermark size (48×48 or 96×96) and position are automatically
+                        identified.</li>
+                    <li><strong>Reverse:</strong> Each pixel in the watermark region is mathematically reconstructed.
+                    </li>
+                    <li><strong>Download:</strong> Get your clean images instantly.</li>
+                </ol>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+
+                <div class="faq-item">
+                    <h3>How to turn off Gemini watermark?</h3>
+                    <p>Google does not provide a setting to disable the watermark during generation. The only way is to
+                        use a tool like this one to reverse the blending after downloading your image.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Does this tool upload my images anywhere?</h3>
+                    <p>No. All processing happens locally in your browser using JavaScript and the Canvas API. Your
+                        images never leave your device. You can verify this by disconnecting from the internet — the
+                        tool continues to work.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Can I use this on mobile?</h3>
+                    <p>Yes. This tool works on Chrome, Safari, and Firefox on both iOS and Android. You can also paste
+                        screenshots directly from your clipboard.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Is this better than Photoshop or AI inpainting?</h3>
+                    <p>For Gemini watermarks, yes. AI inpainting <em>guesses</em> what's behind the watermark and often
+                        leaves visible artifacts. This tool uses the <strong>exact math</strong> Gemini used to apply
+                        the watermark, producing results with ±1 per channel precision — invisible to the human eye.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What about the invisible "Made with AI" metadata?</h3>
+                    <p>Gemini also embeds C2PA cryptographic credentials that cause platforms like Instagram and
+                        LinkedIn to show "Made with AI" labels. This tool removes the <em>visible</em> watermark.
+                        Metadata stripping is available as an additional option.</p>
+                </div>
+            </section>
+        </article>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Gemini Watermark Remover. Not affiliated with Google.</p>
+        <p style="font-size:0.78rem; color:var(--text-tertiary); margin-top:4px;">
+            This tool is intended for personal and creative use. Please use responsibly.
+        </p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Contact</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/upng-js/2.1.0/UPNG.min.js"></script>
+    <script src="./app.js" defer></script>
+</body>
+
+</html>
